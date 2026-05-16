@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta
+      name="description"
+      content="rainpe — анархия-сервер Minecraft без правил. Чистая ваниль, хардкорный PvP, никаких регионов и админ-произвола."
+    />
+    <title>rainpe — анархия-сервер Minecraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a href="#top" class="nav__logo" aria-label="rainpe — на главную">
+        <span class="nav__logo-glyph">⌬</span>
+        <span class="nav__logo-text">rainpe</span>
+        <span class="nav__logo-dot"></span>
+      </a>
+      <nav class="nav__links" aria-label="Основная навигация">
+        <a href="#about">О сервере</a>
+        <a href="#features">Фишки</a>
+        <a href="#rules">Правила</a>
+        <a href="#stats">Статистика</a>
+        <a href="#join">Как зайти</a>
+      </nav>
+      <a class="btn btn--ghost nav__cta" href="#join">
+        <span>играть</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero__inner">
+          <div class="hero__tag">
+            <span class="hero__tag-dot"></span>
+            <span data-status>сервер онлайн</span>
+            <span class="hero__tag-sep">·</span>
+            <span>ванильная анархия с 2024</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__title-line" data-glitch="rainpe">rainpe</span>
+            <span class="hero__title-sub">сервер. без. правил.</span>
+          </h1>
+
+          <p class="hero__lede">
+            Чистая ваниль, никаких регионов, никаких приватов, никакой админ-защиты.
+            Ты строишь, гриферишь, выживаешь — или нет. Решает только мир.
+          </p>
+
+          <div class="hero__ip" data-copy-target>
+            <div class="hero__ip-label">IP сервера</div>
+            <div class="hero__ip-row">
+              <code id="server-ip">play.rainpe.net</code>
+              <button class="btn btn--primary" data-copy>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span data-copy-label>скопировать</span>
+              </button>
+            </div>
+            <div class="hero__ip-meta">
+              <span>версия <strong>1.21.x</strong></span>
+              <span class="dot">·</span>
+              <span>Java Edition</span>
+              <span class="dot">·</span>
+              <span>без лицензии</span>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="#join">
+              <span>как подключиться</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#discord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.27 5.33A19.79 19.79 0 0 0 14.69 4l-.22.42a18.16 18.16 0 0 1 5.17 2.63 13.16 13.16 0 0 0-15.28 0A18.16 18.16 0 0 1 9.53 4.42L9.31 4a19.79 19.79 0 0 0-4.58 1.33C1.69 9.86.81 14.27 1.25 18.62a19.92 19.92 0 0 0 6.07 3.07l1.21-1.66a13 13 0 0 1-2.05-.99l.51-.4a13 13 0 0 0 10.02 0l.51.4a13 13 0 0 1-2.05.99l1.21 1.66a19.92 19.92 0 0 0 6.07-3.07c.52-5.06-.84-9.43-3.48-13.29ZM8.52 15.33a2.31 2.31 0 0 1-2.13-2.43 2.3 2.3 0 0 1 2.13-2.43 2.29 2.29 0 0 1 2.13 2.43 2.3 2.3 0 0 1-2.13 2.43Zm6.96 0a2.31 2.31 0 0 1-2.13-2.43 2.3 2.3 0 0 1 2.13-2.43 2.29 2.29 0 0 1 2.13 2.43 2.3 2.3 0 0 1-2.13 2.43Z"/>
+              </svg>
+              <span>discord</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero__panel" aria-label="Текущая статистика сервера">
+          <div class="panel__head">
+            <span class="panel__dot"></span>
+            <span>live · обновляется</span>
+          </div>
+          <div class="panel__stat">
+            <div class="panel__num" data-counter="247">0</div>
+            <div class="panel__lbl">игроков онлайн</div>
+          </div>
+          <div class="panel__row">
+            <div>
+              <div class="panel__small" data-counter="1842">0</div>
+              <div class="panel__lbl">пик за сутки</div>
+            </div>
+            <div>
+              <div class="panel__small" data-counter="98">0</div>
+              <div class="panel__lbl">аптайм %</div>
+            </div>
+          </div>
+          <div class="panel__meter" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="panel__note">tps стабильно 19.8 · средняя задержка 32 мс</p>
+        </aside>
+      </section>
+
+      <!-- MARQUEE -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>no rules</span><span>·</span>
+          <span>no claims</span><span>·</span>
+          <span>no admins</span><span>·</span>
+          <span>pure vanilla</span><span>·</span>
+          <span>hardcore pvp</span><span>·</span>
+          <span>since 2024</span><span>·</span>
+          <span>rainpe</span><span>·</span>
+          <span>no rules</span><span>·</span>
+          <span>no claims</span><span>·</span>
+          <span>no admins</span><span>·</span>
+          <span>pure vanilla</span><span>·</span>
+          <span>hardcore pvp</span><span>·</span>
+          <span>since 2024</span><span>·</span>
+          <span>rainpe</span><span>·</span>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section about" id="about">
+        <div class="section__head">
+          <span class="eyebrow">// о сервере</span>
+          <h2>Минимум модерации. Максимум хаоса.</h2>
+          <p>
+            rainpe — это анархия-сервер Minecraft. У нас нет региональной защиты,
+            нет привата чанков и нет администрации, которая решает за тебя.
+            Всё, что произошло в мире — твоя проблема и твоя свобода.
+          </p>
+        </div>
+        <div class="about__grid">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h3>ваниль без модов</h3>
+            <p>
+              Только официальный клиент Minecraft. Никаких клиентских модов
+              на бессмертие и x-ray — фильтр на стороне сервера.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h3>сезоны без вайпов</h3>
+            <p>
+              Мир работает без полного сброса. Карта обрастает руинами, базами,
+              ловушками. Старожилы помнят первые точки спавна.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h3>живое сообщество</h3>
+            <p>
+              Союзы, войны, кланы, предательства. Здесь история пишется
+              игроками, а не плагином RPG-квестов.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section features" id="features">
+        <div class="section__head">
+          <span class="eyebrow">// что внутри</span>
+          <h2>Что отличает rainpe от других серверов.</h2>
+        </div>
+        <div class="features__grid">
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" stroke="currentColor" stroke-width="2"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>анти-чит уровня сервера</h3>
+            <p>
+              Кастомный античит ловит kill-aura, fly, reach и x-ray
+              без вмешательства в честный гейм.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12h4l3-9 4 18 3-9h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>tps без просадок</h3>
+            <p>
+              Сервер крутится на выделенном железе. TPS почти всегда 19.8–20.0,
+              даже когда 200+ игроков рубятся на спавне.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3>мир 60k × 60k</h3>
+            <p>
+              Огромная карта без worldborder-зажима. Ставь базу за 20 тысяч блоков
+              и спи спокойно — если найдут.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h6l2 3h8v11a2 2 0 0 1-2 2H4V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>без донат-преимуществ</h3>
+            <p>
+              Никаких <s>про-сетов</s>, /fly или /heal за деньги. Донат — только косметика
+              и поддержка сервера.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M21 12a9 9 0 1 1-3-6.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>queue без VIP-обхода</h3>
+            <p>
+              Очередь честная. Платный аккаунт не сможет пролезть вперёд —
+              такого тут не было и не будет.
+            </p>
+          </article>
+
+          <article class="feature">
+            <div class="feature__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M8 11h8M12 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>backup каждый час</h3>
+            <p>
+              Мир падает — мир восстанавливается. Бэкап покрывает крах диска,
+              но не твою базу, которую сожгли.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- RULES -->
+      <section class="section rules" id="rules">
+        <div class="section__head">
+          <span class="eyebrow">// правила</span>
+          <h2>Правила сервера.</h2>
+          <p>
+            Их два. Всё остальное — твоя ответственность.
+          </p>
+        </div>
+        <ol class="rules__list">
+          <li>
+            <span class="rules__num">01</span>
+            <div>
+              <h3>никаких клиентских читов</h3>
+              <p>
+                Любые модификации, дающие преимущество над игроком без модов —
+                бан без предупреждения. Optifine, шейдеры, мини-карты без рентгена — можно.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="rules__num">02</span>
+            <div>
+              <h3>не ддосить и не сливать данные</h3>
+              <p>
+                Атаки на инфраструктуру, выкладывание IP игроков, swatting и любой
+                реал-харм — мгновенный пермач и передача данных правоохранителям.
+              </p>
+            </div>
+          </li>
+          <li class="rules__null">
+            <span class="rules__num">/dev/null</span>
+            <div>
+              <h3>остальное — можно</h3>
+              <p>
+                Грифить, тимить, обманывать, занимать дюпы (пока их не пофиксили), сжигать чужие базы,
+                красть алмазы из сундука соседа. Это анархия.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- STATS -->
+      <section class="section stats" id="stats">
+        <div class="section__head">
+          <span class="eyebrow">// цифры</span>
+          <h2>rainpe в цифрах.</h2>
+        </div>
+        <div class="stats__grid">
+          <div class="stat">
+            <div class="stat__num" data-counter="14328">0</div>
+            <div class="stat__lbl">уникальных игроков</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-counter="612">0</div>
+            <div class="stat__lbl">дней без вайпа</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-counter="487">0</div>
+            <div class="stat__lbl">тысяч блоков взорвано</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-counter="63">0</div>
+            <div class="stat__lbl">баз стёрто с лица земли</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOIN -->
+      <section class="section join" id="join">
+        <div class="section__head">
+          <span class="eyebrow">// как зайти</span>
+          <h2>Подключение за 30 секунд.</h2>
+        </div>
+        <ol class="join__steps">
+          <li>
+            <span class="join__step">шаг 01</span>
+            <h3>открой Minecraft</h3>
+            <p>
+              Поддерживаемая версия — <code>1.21.x</code>, Java Edition.
+              Пиратка тоже работает, но без скинов и плащей.
+            </p>
+          </li>
+          <li>
+            <span class="join__step">шаг 02</span>
+            <h3>добавь сервер</h3>
+            <p>
+              <em>«Сетевая игра»</em> → <em>«Добавить сервер»</em>.
+              Адрес: <code class="ip-inline">play.rainpe.net</code>.
+            </p>
+          </li>
+          <li>
+            <span class="join__step">шаг 03</span>
+            <h3>заходи и выживай</h3>
+            <p>
+              Стартовый набор: 0 алмазов, 0 друзей, 1 жизнь. Удачи.
+            </p>
+          </li>
+        </ol>
+        <div class="join__cta">
+          <button class="btn btn--primary btn--lg" data-copy data-copy-source>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span data-copy-label>скопировать IP</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DISCORD -->
+      <section class="section discord" id="discord">
+        <div class="discord__inner">
+          <div>
+            <span class="eyebrow">// community</span>
+            <h2>Discord — где живёт сервер.</h2>
+            <p>
+              Новости, дамп логов гриферов, мемы, рейд-планы и поиск тиммейтов.
+              Без диса быть в курсе невозможно.
+            </p>
+            <a class="btn btn--primary btn--lg" href="https://discord.gg/" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.27 5.33A19.79 19.79 0 0 0 14.69 4l-.22.42a18.16 18.16 0 0 1 5.17 2.63 13.16 13.16 0 0 0-15.28 0A18.16 18.16 0 0 1 9.53 4.42L9.31 4a19.79 19.79 0 0 0-4.58 1.33C1.69 9.86.81 14.27 1.25 18.62a19.92 19.92 0 0 0 6.07 3.07l1.21-1.66a13 13 0 0 1-2.05-.99l.51-.4a13 13 0 0 0 10.02 0l.51.4a13 13 0 0 1-2.05.99l1.21 1.66a19.92 19.92 0 0 0 6.07-3.07c.52-5.06-.84-9.43-3.48-13.29Z"/>
+              </svg>
+              <span>зайти в discord</span>
+            </a>
+          </div>
+          <div class="discord__widget" aria-hidden="true">
+            <div class="discord__widget-head">
+              <span class="discord__widget-dot"></span>
+              <span>rainpe · public</span>
+            </div>
+            <div class="discord__msg">
+              <strong>shrek_killer:</strong> ребят на спавне махач, тащим эндер
+            </div>
+            <div class="discord__msg">
+              <strong>void_walker:</strong> кто видел базу у 12k -8k? уже не моя
+            </div>
+            <div class="discord__msg">
+              <strong>noob1337:</strong> я вернулся через год и у меня всё ещё всё сожжено
+            </div>
+            <div class="discord__msg discord__msg--system">
+              + 1,284 онлайн в discord
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq">
+        <div class="section__head">
+          <span class="eyebrow">// вопросы</span>
+          <h2>FAQ.</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>а можно грифить базу друга?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Можно даже свою. Это анархия.</p>
+          </details>
+          <details>
+            <summary>что делать если меня убили на спавне?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Возродиться и попробовать снова. Спавн-килы — часть культуры. Уходи от точки спавна сразу.</p>
+          </details>
+          <details>
+            <summary>есть приваты или РТП?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Нет. Никаких <code>/rtp</code>, <code>/sethome</code> или <code>/claim</code>. Только координаты, которые ты записал в блокнот.</p>
+          </details>
+          <details>
+            <summary>сколько стоит донат?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>От 99₽ за кастомный ник в чате. Никаких игровых преимуществ — мы держим сервер на твоей поддержке.</p>
+          </details>
+          <details>
+            <summary>будет ли вайп?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p>Полного вайпа основной карты не будет. Старые миры остаются как памятники.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="nav__logo-glyph">⌬</span>
+          <span class="nav__logo-text">rainpe</span>
+        </div>
+        <div class="footer__nav">
+          <a href="#about">о сервере</a>
+          <a href="#features">фишки</a>
+          <a href="#rules">правила</a>
+          <a href="#join">как зайти</a>
+          <a href="#discord">discord</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> rainpe · независимый анархия-проект</span>
+        <span>не аффилирован с Mojang AB · Minecraft™ принадлежит Mojang AB</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
